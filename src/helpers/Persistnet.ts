@@ -1,0 +1,1 @@
+export const TODO_PERSISTENT_STATE = 'todoData';
