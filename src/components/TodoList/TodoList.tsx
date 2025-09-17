@@ -1,12 +1,17 @@
 import styles from './TodoList.module.css';
-import TodoItem from '../TodoItem/TodoItem';
 import TodoForm from '../TodoForm/TodoForm';
 
+import { useSelector } from 'react-redux';
+import type { RootState } from '../../store/store';
+import { TodoItem } from '../TodoItem/TodoItem';
 function TodoList() {
+  const state = useSelector((state: RootState) => state.todo.todos);
   return (
     <div className={styles['tasks']}>
       <TodoForm></TodoForm>
-      <TodoItem></TodoItem>
+      {state.map((todo) => (
+        <TodoItem task={todo} key={todo.id} />
+      ))}
     </div>
   );
 }

@@ -1,10 +1,11 @@
+import type { ITodoItem } from '../../interfaces/todo.interface';
 import styles from './TodoItem.module.css';
 
-function TodoItem() {
+export function TodoItem({ task }: { task: ITodoItem }) {
   return (
     <div className={styles['task']}>
-      <input type='checkbox' id='1' />
-      <label htmlFor='1'>Задача 1</label>
+      <input type='checkbox' id={String(task.id)} />
+      <label htmlFor={String(task.id)}>{task.text}</label>
       <button className='edit'>e</button>
       <button className='delete'>d</button>
     </div>

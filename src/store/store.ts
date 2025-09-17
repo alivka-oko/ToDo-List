@@ -1,6 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
 import todoSlice from './todo.slice';
-import { TODO_PERSISTENT_STATE } from '../helpers/Persistnet';
+import { TODO_PERSISTENT_STATE } from '../helpers/persistentState';
 import { saveState } from './storage';
 
 export const store = configureStore({

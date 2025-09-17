@@ -1,9 +1,9 @@
-export interface TodoItem {
+export interface ITodoItem {
   id: number;
   text: string;
   status: 'active' | 'completed';
 }
 
-export interface TodoState {
-  todos: TodoItem[];
+export interface ITodoState {
+  todos: ITodoItem[];
 }

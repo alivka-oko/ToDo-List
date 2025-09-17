@@ -1,10 +1,10 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { TodoItem } from '../interfaces/todo.interface';
+import type { ITodoItem } from '../interfaces/todo.interface';
 import { loadState } from './storage';
-import { TODO_PERSISTENT_STATE } from '../helpers/Persistnet';
+import { TODO_PERSISTENT_STATE } from '../helpers/persistentState';
 
 export interface TodoPersistentState {
-  todos: TodoItem[];
+  todos: ITodoItem[];
 }
 
 const initialState: TodoPersistentState = {
