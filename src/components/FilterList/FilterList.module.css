@@ -1,9 +1,13 @@
+.container {
+  margin-top: 70px;
+  display: flex;
+  justify-content: space-between;
+}
 .filter {
   display: flex;
-  width: 100%;
-  margin: 0 auto;
-  align-items: center;
-  justify-content: center;
-  margin-top: 70px;
   gap: 10px;
+}
+
+.accent-number {
+  color: var(--color-primary);
 }
