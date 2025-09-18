@@ -4,6 +4,7 @@ import styles from './TodoItem.module.css';
 import type { AppDispatch } from '../../store/store';
 import { TodoActions } from '../../store/todo.slice';
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import cn from 'classnames';
 
 export function TodoItem({ task }: { task: ITodoItem }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -50,7 +51,14 @@ export function TodoItem({ task }: { task: ITodoItem }) {
             checked={task.status === 'completed'}
             className='checkbox'
           />
-          <label htmlFor={String(task.id)}>{task.text}</label>
+          <label
+            htmlFor={String(task.id)}
+            className={cn({
+              [styles['completed-todo']]: task.status === 'completed'
+            })}
+          >
+            {task.text}
+          </label>
           <button className='edit' onClick={editTodo}>
             e
           </button>
