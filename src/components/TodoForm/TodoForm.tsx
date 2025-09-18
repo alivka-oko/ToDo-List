@@ -1,9 +1,10 @@
 import { useState, type ChangeEvent } from 'react';
-import styles from './TodoForm.module.css';
 import { useDispatch } from 'react-redux';
 import type { AppDispatch } from '../../store/store';
 import { TodoActions } from '../../store/todo.slice';
 import { Button } from '../Button/Button';
+import { Input } from '../Input/Input';
+import { Form } from '../Form/Form';
 
 function AddTask() {
   const [value, setValue] = useState('');
@@ -17,17 +18,16 @@ function AddTask() {
     setValue('');
   };
   return (
-    <form className={styles['from']} onSubmit={createTask}>
-      <input
+    <Form onSubmit={createTask}>
+      <Input
         type='text'
         value={value}
         name='todoText'
         placeholder='Введите задачу...'
-        className={styles['input']}
         onChange={changeInputValue}
       />
       <Button disabled={value.trim() === ''}>добавить</Button>
-    </form>
+    </Form>
   );
 }
 
