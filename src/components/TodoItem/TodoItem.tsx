@@ -7,7 +7,9 @@ import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import cn from 'classnames';
 import { Button } from '../Button/Button';
 import { Input } from '../Input/Input';
+import { Checkbox } from '../Checkbox/Checkbox';
 import { Form } from '../Form/Form';
+import { Card } from '../Card/Card';
 
 export function TodoItem({ task }: { task: ITodoItem }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -44,19 +46,18 @@ export function TodoItem({ task }: { task: ITodoItem }) {
   };
 
   return (
-    <div className={styles['task']}>
+    <Card>
       {!isEditing && (
         <>
-          <input
+          <Checkbox
             type='checkbox'
             id={String(task.id)}
             onChange={changeStatus}
             checked={task.status === 'completed'}
-            className='checkbox'
           />
           <label
             htmlFor={String(task.id)}
-            className={cn({
+            className={cn(styles['label'], {
               [styles['completed-todo']]: task.status === 'completed'
             })}
           >
@@ -83,7 +84,7 @@ export function TodoItem({ task }: { task: ITodoItem }) {
           </Button>
         </Form>
       )}
-    </div>
+    </Card>
   );
 }
 

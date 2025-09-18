@@ -1,6 +1,14 @@
-import type { FormHTMLAttributes } from 'react';
+import type { FormHTMLAttributes, ReactNode } from 'react';
 import styles from './Form.module.css';
 
-export function Form(props: FormHTMLAttributes<HTMLFormElement>) {
-  return <form className={styles['form']} {...props}></form>;
+interface FormProps extends FormHTMLAttributes<HTMLFormElement> {
+  children: ReactNode;
+}
+
+export function Form({ children, ...props }: FormProps) {
+  return (
+    <form className={styles['form']} {...props}>
+      {children}
+    </form>
+  );
 }

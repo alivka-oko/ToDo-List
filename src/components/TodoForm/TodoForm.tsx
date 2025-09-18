@@ -5,6 +5,7 @@ import { TodoActions } from '../../store/todo.slice';
 import { Button } from '../Button/Button';
 import { Input } from '../Input/Input';
 import { Form } from '../Form/Form';
+import { Card } from '../Card/Card';
 
 function AddTask() {
   const [value, setValue] = useState('');
@@ -18,16 +19,18 @@ function AddTask() {
     setValue('');
   };
   return (
-    <Form onSubmit={createTask}>
-      <Input
-        type='text'
-        value={value}
-        name='todoText'
-        placeholder='Введите задачу...'
-        onChange={changeInputValue}
-      />
-      <Button disabled={value.trim() === ''}>добавить</Button>
-    </Form>
+    <Card>
+      <Form onSubmit={createTask}>
+        <Input
+          type='text'
+          value={value}
+          name='todoText'
+          placeholder='Введите задачу...'
+          onChange={changeInputValue}
+        />
+        <Button disabled={value.trim() === ''}>добавить</Button>
+      </Form>
+    </Card>
   );
 }
 

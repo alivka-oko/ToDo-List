@@ -1,0 +1,23 @@
+.checkbox {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  gap: 10px;
+
+  background: var(--bg-secondary);
+  border: 1px solid var(--color-secondary);
+  border-radius: 3px;
+}
+
+.checkbox:checked {
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  background-image: url('/done.svg');
+  background-position: center;
+  background-repeat: no-repeat;
+}

@@ -1,7 +1,8 @@
-.task {
-  display: flex;
-  align-items: center;
-}
-.completed-todo{
+.completed-todo {
   text-decoration: line-through;
+}
+.label {
+  flex: 1;
+  padding: 8px 0;
+  cursor: pointer;
 }

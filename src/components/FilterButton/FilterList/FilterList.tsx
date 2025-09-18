@@ -1,5 +1,5 @@
 import styles from './FilterList.module.css';
-import FilterButton from '../FilterButton/FilterButton';
+import FilterButton from '../FilterButton';
 
 function FilterList() {
   return (
