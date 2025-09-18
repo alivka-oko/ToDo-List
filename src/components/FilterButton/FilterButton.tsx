@@ -17,8 +17,9 @@ function FilterButton({ name, tag }: { name: string; tag: TodoFilterStatus }) {
         id={tag}
         checked={filterState === tag}
         onChange={handleChange}
+        className={styles['radio']}
       />
-      <label htmlFor={tag}>{name}</label>
+      <label htmlFor={tag} className={styles['label']}>{name}</label>
     </div>
   );
 }

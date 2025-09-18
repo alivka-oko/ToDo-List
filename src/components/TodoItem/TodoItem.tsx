@@ -10,6 +10,7 @@ import { Input } from '../Input/Input';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { Form } from '../Form/Form';
 import { Card } from '../Card/Card';
+import { ActionButton } from '../ActionButton/ActionButton';
 
 export function TodoItem({ task }: { task: ITodoItem }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -63,12 +64,8 @@ export function TodoItem({ task }: { task: ITodoItem }) {
           >
             {task.text}
           </label>
-          <button className='edit' onClick={editTodo}>
-            e
-          </button>
-          <button className='delete' onClick={deleteTask}>
-            d
-          </button>
+          <ActionButton actionType='edit' className='edit' onClick={editTodo} />
+          <ActionButton actionType='delete' className='delete' onClick={deleteTask}/>
         </>
       )}
       {isEditing && (

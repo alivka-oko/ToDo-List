@@ -1,0 +1,21 @@
+.radio {
+  appearance: none;
+}
+
+.radio:checked + .label {
+  background-color: var(--color-primary);
+  color: var(--light-primary);
+}
+
+.label {
+  cursor: pointer;
+  background-color: var(--bg-secondary);
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--color-secondary);
+}
+
+.button:hover .radio:not(:checked) + .label {
+  background-color: var(--color-primary-hover);
+  color: var(--light-primary);
+}
