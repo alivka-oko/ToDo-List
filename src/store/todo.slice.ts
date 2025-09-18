@@ -21,6 +21,21 @@ export const todoSlice = createSlice({
           ? Math.max(...state.todos.map((item) => item.id)) + 1
           : 1;
       state.todos.push({ id: lastId, status: 'active', text: action.payload });
+    },
+    toggleStatus: (state, action: PayloadAction<number>) => {
+      const todo = state.todos.find((item) => item.id === action.payload);
+      if (todo) {
+        todo.status = todo.status === 'active' ? 'completed' : 'active';
+      }
+    },
+    deleteTodo: (state, action: PayloadAction<number>) => {
+      state.todos = state.todos.filter((item) => item.id !== action.payload);
+    },
+    editTodo: (state, action: PayloadAction<{ id: number; text: string }>) => {
+      const todo = state.todos.find((item) => item.id === action.payload.id);
+      if (todo) {
+        todo.text = action.payload.text;
+      }
     }
   }
 });

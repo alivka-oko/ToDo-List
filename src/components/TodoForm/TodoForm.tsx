@@ -10,20 +10,21 @@ function AddTask() {
     setValue(e.target.value);
   };
   const dispatch = useDispatch<AppDispatch>();
-  const createTask = () => {
+  const createTask = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     dispatch(TodoActions.addTodo(value));
     setValue('');
   };
   return (
-    <div className={styles['add-task']}>
+    <form className={styles['add-task']} onSubmit={createTask}>
       <input
         type='text'
         value={value}
         placeholder='Введите задачу...'
         onChange={changeInputValue}
       />
-      <button onClick={createTask}>добавить</button>
-    </div>
+      <button>добавить</button>
+    </form>
   );
 }
 
