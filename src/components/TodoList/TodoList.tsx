@@ -5,13 +5,19 @@ import { useSelector } from 'react-redux';
 import type { RootState } from '../../store/store';
 import { TodoItem } from '../TodoItem/TodoItem';
 function TodoList() {
-  const state = useSelector((state: RootState) => state.todo.todos);
+  const todos = useSelector((state: RootState) => state.todo.todos);
+  const filter = useSelector((state: RootState) => state.todo.filter);
   return (
     <div className={styles['tasks']}>
-      <TodoForm></TodoForm>
-      {state.map((todo) => (
-        <TodoItem task={todo} key={todo.id} />
-      ))}
+      <TodoForm />
+      {todos
+        .filter((todo) => {
+          if (filter === 'all') return true;
+          return todo.status === filter;
+        })
+        .map((todo) => (
+          <TodoItem task={todo} key={todo.id} />
+        ))}
     </div>
   );
 }
