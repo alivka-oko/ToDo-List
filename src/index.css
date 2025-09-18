@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Days+One&display=swap');
+
+:root {
+  --light-primary: #ecedf6;
+  --bg-secondary: #cccdde;
+
+  --color-primary: #646ff0;
+  --color-secondary: #585858;
+  --color-disable: #b2b8ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  font-family: 'Days One', sans-serif;
+}
+
+body {
+  background-color: var(--light-primary);
+}

@@ -5,6 +5,7 @@ import type { AppDispatch } from '../../store/store';
 import { TodoActions } from '../../store/todo.slice';
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import cn from 'classnames';
+import { Button } from '../Button/Button';
 
 export function TodoItem({ task }: { task: ITodoItem }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -75,7 +76,9 @@ export function TodoItem({ task }: { task: ITodoItem }) {
             onChange={handleInputChange}
             ref={inputRef}
           ></input>
-          <button type='submit'>сохранить</button>
+          <Button disabled={inputValue.trim() === ''} type='submit'>
+            сохранить
+          </Button>
         </form>
       )}
     </div>
