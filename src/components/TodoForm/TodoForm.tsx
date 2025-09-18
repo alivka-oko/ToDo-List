@@ -17,12 +17,13 @@ function AddTask() {
     setValue('');
   };
   return (
-    <form className={styles['add-task']} onSubmit={createTask}>
+    <form className={styles['from']} onSubmit={createTask}>
       <input
         type='text'
         value={value}
         name='todoText'
         placeholder='Введите задачу...'
+        className={styles['input']}
         onChange={changeInputValue}
       />
       <Button disabled={value.trim() === ''}>добавить</Button>

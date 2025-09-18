@@ -1,0 +1,9 @@
+.filter {
+  display: flex;
+  width: 100%;
+  margin: 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin-top: 70px;
+  gap: 10px;
+}
