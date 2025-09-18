@@ -13,6 +13,7 @@
   padding: 8px 10px;
   border-radius: 8px;
   color: var(--color-secondary);
+  display: inline-block;
 }
 
 .button:hover .radio:not(:checked) + .label {

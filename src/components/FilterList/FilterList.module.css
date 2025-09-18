@@ -2,12 +2,22 @@
   margin-top: 70px;
   display: flex;
   justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
 }
 .filter {
   display: flex;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .accent-number {
   color: var(--color-primary);
+}
+
+@media screen and (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
