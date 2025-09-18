@@ -15,6 +15,7 @@ function TodoList() {
           if (filter === 'all') return true;
           return todo.status === filter;
         })
+        .sort((a, b) => b.id - a.id)
         .map((todo) => (
           <TodoItem task={todo} key={todo.id} />
         ))}
