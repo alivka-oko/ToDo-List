@@ -1,14 +1,14 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { ITodoItem } from '../interfaces/todo.interface';
+import type {
+  TodoFilterStatus,
+  TodoPersistentState
+} from '../interfaces/todo.interface';
 import { loadState } from './storage';
 import { TODO_PERSISTENT_STATE } from '../helpers/persistentState';
 
-export interface TodoPersistentState {
-  todos: ITodoItem[];
-}
-
 const initialState: TodoPersistentState = {
-  todos: loadState<TodoPersistentState>(TODO_PERSISTENT_STATE)?.todos ?? []
+  todos: loadState<TodoPersistentState>(TODO_PERSISTENT_STATE)?.todos ?? [],
+  filter: 'all'
 };
 
 export const todoSlice = createSlice({
@@ -36,6 +36,9 @@ export const todoSlice = createSlice({
       if (todo) {
         todo.text = action.payload.text;
       }
+    },
+    setFilter: (state, action: PayloadAction<TodoFilterStatus>) => {
+      state.filter = action.payload;
     }
   }
 });

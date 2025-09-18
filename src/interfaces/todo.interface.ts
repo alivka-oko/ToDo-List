@@ -4,6 +4,9 @@ export interface ITodoItem {
   status: 'active' | 'completed';
 }
 
-export interface ITodoState {
+export interface TodoPersistentState {
   todos: ITodoItem[];
+  filter: TodoFilterStatus;
 }
+
+export type TodoFilterStatus = 'all' | 'active' | 'completed';
