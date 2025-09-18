@@ -8,7 +8,7 @@ import { TODO_PERSISTENT_STATE } from '../helpers/persistentState';
 
 const initialState: TodoPersistentState = {
   todos: loadState<TodoPersistentState>(TODO_PERSISTENT_STATE)?.todos ?? [],
-  filter: 'all'
+  filter: loadState<TodoPersistentState>(TODO_PERSISTENT_STATE)?.filter ?? 'all'
 };
 
 export const todoSlice = createSlice({

@@ -10,7 +10,13 @@ export const store = configureStore({
 });
 
 store.subscribe(() => {
-  saveState({ todos: store.getState().todo.todos }, TODO_PERSISTENT_STATE);
+  saveState(
+    {
+      todos: store.getState().todo.todos,
+      filter: store.getState().todo.filter
+    },
+    TODO_PERSISTENT_STATE
+  );
 });
 
 export type RootState = ReturnType<typeof store.getState>;
