@@ -1,6 +1,6 @@
-import FilterList from './components/FilterButton/FilterList/FilterList';
 import TodoList from './components/TodoList/TodoList';
 import styles from './App.module.css';
+import FilterList from './components/FilterList/FilterList';
 
 function App() {
   return (

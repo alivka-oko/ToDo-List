@@ -7,6 +7,9 @@
   --color-primary: #646ff0;
   --color-secondary: #585858;
   --color-disable: #b2b8ff;
+
+  --color-primary-hover: #555aa8;
+  --color-secondary-hover: #afafaf;
 }
 
 * {

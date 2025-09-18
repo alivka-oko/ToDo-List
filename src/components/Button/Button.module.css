@@ -9,9 +9,14 @@
   border: none;
   min-width: 100px;
   cursor: pointer;
+  transition: background 0.2s;
 }
 
 .button:disabled {
   background-color: var(--color-disable);
   cursor: auto;
+}
+
+.button:not(:disabled):hover {
+  background: var(--color-primary-hover);
 }
